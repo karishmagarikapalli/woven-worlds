@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow the threads between cloth, culture and place. A source-led, interactive atlas of eight textile traditions, their making, histories and modern possibilities.">
+  <meta name="theme-color" content="#f5f1e7">
+  <title>Woven Worlds — Cloth, culture &amp; place</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#atlas">Skip to the atlas</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Woven Worlds home"><img src="assets/mark.svg" width="36" height="36" alt=""><span>Woven<br><strong>Worlds</strong></span></a>
+    <nav aria-label="Main navigation"><a href="#atlas">The atlas</a><a href="#field-notes">Field notes</a><a href="#compare">Compare <span id="compare-count">0/2</span></a><a href="#sources">Our sources</a></nav>
+    <button class="motion-button" id="motion" type="button" aria-pressed="false">Pause motion <span aria-hidden="true">Ⅱ</span></button>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="tiny-cross" aria-hidden="true">✳</span> A FIELD GUIDE FOR THE FABRIC-CURIOUS</p>
+        <h1 id="hero-title">The world,<br><em>woven together.</em></h1>
+        <p class="hero-description">Every cloth carries a place. A way of making.<br class="desktop-only"> A story that is still being written.</p>
+        <p class="hero-note">Explore the people, environments and ingenuity behind eight textile traditions. Follow the evidence, not the hype.</p>
+        <a class="button button-dark" href="#atlas">Find your first thread <span aria-hidden="true">↗</span></a>
+        <div class="hero-footnote"><span class="mini-line" aria-hidden="true"></span> EIGHT TRADITIONS. MANY WAYS OF SEEING.</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="art-caption">COLLECTED CONNECTIONS / VOL. 01</span>
+        <div class="art-swatch art-one texture pattern-linen"><span>01 / FIBRE</span></div>
+        <div class="art-swatch art-two texture pattern-kasuri"><span>02 / COLOUR</span></div>
+        <div class="art-swatch art-three texture pattern-andean"><span>03 / MEMORY</span></div>
+        <div class="art-sticker">Nothing is<br><em>just</em> fabric.<span>↙</span></div>
+        <span class="art-thread"></span><span class="art-label">A little curiosity goes a long way.</span>
+      </div>
+    </section>
+    <div class="edition-strip"><span>MADE OF PLACE</span><span aria-hidden="true">✳</span><span>SHAPED BY PEOPLE</span><span aria-hidden="true">✳</span><span>READ WITH CONTEXT</span><span aria-hidden="true">✳</span><span>STILL EVOLVING</span></div>
+
+    <section class="atlas section-wrap" id="atlas" aria-labelledby="atlas-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / PULL A THREAD</p><h2 id="atlas-title">Where shall we begin?</h2></div><p>Start with a place, a material, or something<br class="desktop-only"> you have always wondered about.</p></div>
+      <div class="filters">
+        <div class="search-field"><label for="search">Find a textile or idea</label><input id="search" type="search" placeholder="Try indigo, wool, India..." maxlength="120"></div>
+        <div><label for="region">Part of the world</label><select id="region"><option value="all">Every region</option></select></div>
+        <div><label for="family">Material family</label><select id="family"><option value="all">Every material</option><option value="plant">Plant fibre</option><option value="animal">Animal fibre</option><option value="bark">Barkcloth</option><option value="mixed">Varied / blended fibres</option></select></div>
+        <button class="text-button" id="clear-filters" type="button">Reset filters ↺</button>
+      </div>
+      <div class="map-frame">
+        <div class="map-topline"><span class="eyebrow">A FEW POINTS OF CONNECTION</span><span>Choose a marker to open its field note</span></div>
+        <div class="world-map" id="world-map">
+          <svg viewBox="0 0 1000 500" role="img" aria-labelledby="map-title">
+            <title id="map-title">Schematic regional locator, not a political or navigational map. The textile cards below provide the same choices.</title>
+            <defs><pattern id="map-grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#dad8ca" stroke-width=".6"/></pattern></defs>
+            <rect width="1000" height="500" fill="url(#map-grid)"/>
+            <g fill="#c6ccbb" stroke="#f5f1e7" stroke-width="2">
+              <path d="M45 95 96 62 165 61 199 93 258 104 284 140 248 163 217 169 210 203 186 230 162 215 145 185 115 173 98 144 68 139Z"/>
+              <path d="M210 219 247 232 275 270 299 303 284 346 267 372 248 420 224 393 219 350 199 306 194 262Z"/>
+              <path d="M294 40 347 30 377 56 359 103 316 115 287 81Z"/>
+              <path d="M431 119 453 91 493 85 515 106 544 102 571 125 557 152 513 161 481 149 460 156 439 143Z"/>
+              <path d="M440 171 478 158 517 169 548 202 542 248 521 286 500 328 474 306 463 270 436 248 415 213Z"/>
+              <path d="M530 91 584 61 669 57 746 76 819 88 866 120 899 158 868 180 825 174 794 199 761 188 738 214 708 221 680 199 656 218 626 195 607 165 570 159 547 129Z"/>
+              <path d="M625 200 650 206 671 234 654 269 639 249Z"/>
+              <path d="M702 227 729 230 750 260 780 275 771 285 737 273 711 254Z"/>
+              <path d="M759 290 789 293 816 306 800 315 770 310Z"/>
+              <path d="M797 334 844 309 880 325 904 354 888 391 843 395 810 371Z"/>
+              <path d="M927 398 940 381 946 399 936 416Z"/>
+            </g>
+            <path d="M0 250H1000" fill="none" stroke="#bbc2b0" stroke-dasharray="4 7"/>
+            <text x="15" y="243" fill="#666e5c" font-size="10" font-family="sans-serif">EQUATOR</text>
+          </svg>
+          <div id="map-pins"></div>
+        </div>
+        <p class="map-note">Approximate locations are starting points, not borders or claims of exclusive origin. Traditions travel; communities and practices vary.</p>
+      </div>
+      <div class="results-line"><p id="results" role="status" aria-live="polite"></p><span>Illustrative swatches, not identification samples</span></div>
+      <p id="comparison-feedback" class="comparison-feedback" role="status" aria-live="polite"></p>
+      <p class="notice" id="load-error" role="alert" hidden>The atlas could not load its checked content. Please reload; if it persists, report it in the source repository.</p>
+      <div id="textile-grid" class="textile-grid"></div>
+      <div id="empty" class="empty-state" hidden><span aria-hidden="true">↝</span><h3>No threads found. Yet.</h3><p>Try a broader idea or reset the filters to see every field note.</p></div>
+    </section>
+
+    <section class="field-notes" id="field-notes" aria-labelledby="profile-title">
+      <div class="section-wrap">
+        <p class="eyebrow">02 / LOOK A LITTLE CLOSER</p>
+        <div class="profile-heading"><div><p id="profile-place" class="place-label"></p><h2 id="profile-title" tabindex="-1">A cloth, a place, a story.</h2><p id="profile-subtitle"></p></div><div class="profile-swatch texture" id="profile-swatch" aria-hidden="true"><span>FIELD NOTE <b id="profile-number">01</b></span></div></div>
+        <p id="profile-summary" class="profile-summary"></p>
+        <div class="profile-meta" id="profile-meta"></div>
+        <div class="story-grid">
+          <article class="story-panel"><h3>Before it became a fabric</h3><div id="history"></div></article>
+          <aside class="fact-panel"><p class="eyebrow">A THREAD WORTH KEEPING</p><span class="fact-star" aria-hidden="true">✳</span><div id="fact"></div></aside>
+        </div>
+
+        <section class="process-panel" aria-labelledby="process-title">
+          <div class="process-heading"><div><p class="eyebrow">FROM MATERIAL TO MEANING</p><h3 id="process-title">Follow the making.</h3></div><button class="button button-outline" id="play-process" type="button">Play the process <span aria-hidden="true">▷</span></button></div>
+          <p class="process-note">Four windows into a practice, not a complete workshop recipe. Real techniques vary by maker, period and region.</p>
+          <div id="process-steps" class="process-steps" aria-label="Making stages"></div>
+          <div class="process-detail"><div class="process-art" aria-hidden="true"><div class="thread-track"><span id="process-thread"></span></div><div id="process-tile" class="process-tile texture"></div><span>AN ILLUSTRATIVE JOURNEY</span></div><div class="process-copy"><p id="step-number" class="eyebrow"></p><h4 id="step-title"></h4><div id="step-content"></div><div class="step-controls"><button class="text-button" id="previous-step" type="button">← Previous</button><button class="text-button" id="next-step" type="button">Next stage →</button></div></div></div>
+        </section>
+
+        <div class="environment-grid">
+          <article class="environment-panel"><p class="eyebrow">CLOTH &amp; ITS SURROUNDINGS</p><h3>Made in a living world.</h3><div id="environment"></div></article>
+          <article class="caution-panel"><span class="eyebrow">CONTEXT, NOT A GREEN BADGE</span><h3>Traditional does not automatically mean sustainable.</h3><p>Local knowledge can reveal remarkable adaptations. It cannot, on its own, tell us the footprint of a modern product. Farming, processing, dyes, energy, labour, use and care all matter.</p><p>These notes explain documented practices and their limits. They do not rank cultures or assign environmental scores.</p><p id="general-context">For a whole-value-chain perspective: UNEP's textile roadmap.</p></article>
+        </div>
+        <section class="timeline-section" aria-labelledby="timeline-title"><p class="eyebrow">NOT FROZEN IN TIME</p><h3 id="timeline-title">The thread keeps moving.</h3><ol id="timeline" class="timeline"></ol><div id="evolution" class="evolution"></div></section>
+        <div class="story-grid">
+          <article class="story-panel"><p class="eyebrow">RECOGNIZING THE CLOTH</p><h3>Look closely. Ask good questions.</h3><h4 class="recognition-subtitle">Clues, not an authentication test</h4><div id="identification"></div><h4 class="recognition-subtitle">Names, skills &amp; formal recognition</h4><div id="recognition"></div></article>
+          <article class="uses-panel"><p class="eyebrow">A PLACE IN THE PRESENT</p><h3>What might you make with it?</h3><p class="use-disclaimer">Editorial possibilities, not universal performance guarantees. Check the actual cloth, construction, finish and care instructions.</p><ul id="uses"></ul></article>
+        </div>
+        <div class="profile-bottom"><p id="profile-citations"></p><a class="text-button" href="#atlas">Find another thread ↑</a></div>
+      </div>
+    </section>
+
+    <section id="compare" class="section-wrap compare-section" aria-labelledby="compare-title">
+      <div class="section-heading"><div><p class="eyebrow">03 / SIDE BY SIDE</p><h2 id="compare-title" tabindex="-1">Connections, not competitions.</h2></div><button id="clear-comparison" class="text-button" type="button">Clear comparison ↺</button></div>
+      <p>Select up to two textiles using the checkboxes on their atlas cards. Compare place, making and use without reducing a tradition to an eco-score.</p>
+      <div id="comparison" class="comparison-grid"></div>
+    </section>
+
+    <section id="sources" class="sources-section" aria-labelledby="sources-title">
+      <div class="section-wrap">
+        <div class="section-heading"><div><p class="eyebrow">04 / SHOW YOUR THREADS</p><h2 id="sources-title">Curiosity needs good sources.</h2></div><span class="checked-date">EDITORIAL CHECK / 30 NOV 2026</span></div>
+        <div class="source-policy"><p>This is a <strong>curated, cited first edition</strong>, not a live research agent or a complete textile encyclopedia. Our notes paraphrase museum, heritage, academic, legal and technical references. Follow the numbered citations to see the evidence and its limits.</p><p>Institutional authority is not infallibility. Heritage recognition describes a practice; it is not environmental certification. Trade-body references are identified. Modern-use suggestions are editorial. Swatches and maps are original schematic illustrations, not photographs or authentic pattern reproductions.</p></div>
+        <ol id="source-list" class="source-list"></ol>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="./"><img src="assets/mark.svg" width="30" height="30" alt=""><span>Woven Worlds</span></a><p>Cloth is a connection. Keep following it.</p><div><a href="https://github.com/karishmagarikapalli/woven-worlds" target="_blank" rel="noopener noreferrer">Explore the source ↗</a><a href="https://karishmagarikapalli.github.io/portfolio/#projects">More curious projects ↗</a></div></footer>
+  <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+  <noscript><p class="notice">The interactive atlas needs JavaScript. You can still read the complete, cited field notes in the <a href="https://github.com/karishmagarikapalli/woven-worlds/tree/main/data">public data directory</a>.</p></noscript>
+</body>
+</html>

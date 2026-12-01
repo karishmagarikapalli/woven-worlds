@@ -1,0 +1,12 @@
+{
+  "name": "woven-worlds",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A source-led interactive atlas of textile traditions, places and making.",
+  "scripts": {
+    "test": "node --test",
+    "start": "node scripts/serve.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
